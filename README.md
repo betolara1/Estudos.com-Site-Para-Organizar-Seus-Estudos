@@ -1,90 +1,107 @@
 # 📚 Estudos.com - Plataforma de Organização de Estudos
 
-## 💡 Sobre o Projeto
+[![CI](https://github.com/betolara1/Estudos.com-Site-Para-Organizar-Seus-Estudos/actions/workflows/ci.yml/badge.svg)](https://github.com/betolara1/Estudos.com-Site-Para-Organizar-Seus-Estudos/actions/workflows/ci.yml)
 
-Estudos.com é uma plataforma web desenvolvida em Python + Django, projetada para auxiliar estudantes na organização de seus estudos diários. A plataforma permite que os usuários criem e gerenciem seus próprios materiais de estudo, incluindo flashcards e apostilas personalizadas.
+Estudos.com é uma plataforma web desenvolvida para auxiliar estudantes na organização de seus estudos diários. O projeto foca em memorização ativa e gestão de materiais pedagógicos de forma centralizada.
 
-## ✨ Funcionalidades Principais
+## 🎯 Objetivo e Problema
 
-- 📝 Criação e gerenciamento de apostilas
-- 🔄 Sistema de flashcards para memorização
-- 📊 Acompanhamento assíncrono de estudos
-- 👥 Gerenciamento de usuários
-- 📚 Organização de materiais didáticos
+**Problema:** Estudantes frequentemente se perdem em meio a diversos materiais (PDFs, anotações) e têm dificuldade em manter uma rotina de revisão eficiente, o que prejudica a retenção de conteúdo a longo prazo.
 
-## 🛠️ Tecnologias Utilizadas
+**Objetivo:** Prover uma ferramenta unificada onde o aluno possa fazer upload de suas apostilas, criar flashcards para revisões baseadas em repetição espaçada e acompanhar seu progresso de forma assíncrona.
 
-- **HTML:** 54.9%
-- **Python + Django:** 39.3%
-- **CSS:** 5.4%
-- **JavaScript:** 0.4%
+## 🛠️ Tech Stack
+
+| Tecnologia | Uso |
+| :--- | :--- |
+| **Python 3.13** | Linguagem base |
+| **Django 4.2** | Framework web |
+| **SQLite** | Banco de Dados (Desenvolvimento) |
+| **Bootstrap 5** | Interface (Frontend) |
+| **Docker** | Containerização |
+| **GitHub Actions** | Integração Contínua (CI) |
+
+## 🏗️ Arquitetura do Sistema
+
+O projeto segue o padrão **MVT (Model-View-Template)** do Django:
+
+```mermaid
+graph TD
+    User((Usuário)) -->|Interação HTTP| WebServer[Django Server / Gunicorn]
+    WebServer -->|URLs| AppRouter{Router}
+    
+    AppRouter --> AppUsers[App: Usuarios]
+    AppRouter --> AppFlash[App: Flashcard]
+    AppRouter --> AppApost[App: Apostilas]
+    
+    AppUsers --> Auth[Django Auth]
+    AppFlash --> DB[(SQLite DB)]
+    AppApost --> Media[Media Storage]
+    
+    subgraph Apps
+        AppUsers
+        AppFlash
+        AppApost
+    end
+```
+
+## 🚀 Como Rodar
+
+### Opção 1: Via Docker (Recomendado)
+
+Certifique-se de ter o Docker e Docker Compose instalados.
+
+1. Faça o build e suba os containers:
+   ```bash
+   docker-compose up --build
+   ```
+2. Acesse em: `http://localhost:8000`
+
+### Opção 2: Desenvolvimento Local
+
+1. Clone o repositório e crie um ambiente virtual:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # Ou venv\Scripts\activate no Windows
+   ```
+2. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Rode as migrações:
+   ```bash
+   python manage.py migrate
+   ```
+4. Inicie o servidor:
+   ```bash
+   python manage.py runserver
+   ```
+
+## 📡 Exemplos de Request/Response (Rotas)
+
+| Método | Rota | Descrição |
+| :--- | :--- | :--- |
+| `GET` | `/usuarios/cadastro/` | Tela de registro de novo usuário |
+| `POST` | `/flashcard/novo_flashcard/` | Criação de um novo cartão de estudo |
+| `GET` | `/flashcard/listar_desafio/` | Lista os desafios de estudo criados |
+| `POST` | `/apostilas/adicionar_apostilas/` | Upload de arquivo PDF de apostila |
+
+## 🧪 Testes
+
+O projeto conta com uma suíte de testes unitários e de integração. Para rodar:
+
+```bash
+python manage.py test
+```
 
 ## 📁 Estrutura do Projeto
-Estudos.com/
-├── apostilas/         # Gerenciamento de materiais didáticos
-├── flashcard/         # Sistema de cartões de memorização
-├── media/apostilas/   # Arquivos de mídia das apostilas
-├── study_async/       # Módulo de estudos assíncronos
-├── templates/         # Templates HTML do projeto
-├── usuarios/          # Gestão de usuários
-├── manage.py         # Script de gerenciamento Django
-└── db.sqlite3        # Banco de dados SQLite
 
-
-## ⚙️ Instalação e Configuração
-
-1. Clone o repositório:
-   git clone https://github.com/betolara1/Estudos.com-Site-Para-Organizar-Seus-Estudos.git
-
-2. Crie e ative um ambiente virtual:
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-
-
-3. Instale as dependências:
-pip install -r requirements.txt
-
-
-4. Execute as migrações do banco de dados:
-python manage.py migrate
-
-
-5. Inicie o servidor de desenvolvimento:
-python manage.py runserver
-
-
-
-## 💻 Como Usar
-
-1. Faça o registro na plataforma
-2. Crie suas apostilas personalizadas
-3. Organize seus materiais de estudo
-4. Utilize o sistema de flashcards para memorização
-5. Acompanhe seu progresso através do módulo assíncrono
-
-
-## 🤝 Contribuições
-
-Contribuições são sempre bem-vindas! Para contribuir:
-
-1. Faça um Fork do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/NovaFeature`)
-3. Commit suas alterações (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/NovaFeature`)
-5. Abra um Pull Request
-
-
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
-
-## 📫 Contato
-
-- Desenvolvedor: Roberto Lara
-- Link do Projeto: [https://github.com/betolara1/Estudos.com-Site-Para-Organizar-Seus-Estudos](https://github.com/betolara1/Estudos.com-Site-Para-Organizar-Seus-Estudos)
-
+- `study_async/`: Configurações centrais do Django.
+- `usuarios/`: Gestão de autenticação e perfis.
+- `flashcard/`: Lógica de criação de cards e desafios.
+- `apostilas/`: Gestão de arquivos e visualizações de conteúdo.
+- `templates/`: Arquivos HTML base e parciais.
+- `.github/`: Workflows de automação (CI).
 
 ---
-
-⭐️ Se este projeto te ajudou, considere dar uma estrela no GitHub!
+*Este projeto foi desenvolvido como parte de um estudo prático de Django e conta com auxílio de IA para otimização de fluxos e documentação.*

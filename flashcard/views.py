@@ -44,7 +44,7 @@ def novo_flashcard(request):
                 constants.ERROR,
                 'Preencha os campos de pergunta e resposta',
             )
-            return redirect('/flashcard/novo_flashcard')
+            return redirect('/flashcard/novo_flashcard/')
 
         flashcard = Flashcard(
             user=request.user,
@@ -59,12 +59,12 @@ def novo_flashcard(request):
         messages.add_message(
             request, constants.SUCCESS, 'Flashcard criado com sucesso'
         )
-        return redirect('/flashcard/novo_flashcard')
+        return redirect('/flashcard/novo_flashcard/')
     
 
 def deletar_flashcard(request, id):
     if not request.user.is_authenticated:
-        return redirect('/usuarios/login')
+        return redirect('/usuarios/login/')
     
     else:
         #flashcard = Flashcard.objects.get(id=id)
@@ -72,7 +72,7 @@ def deletar_flashcard(request, id):
         flashcard.delete()
         messages.add_message(request, constants.SUCCESS, 'Flashcard excluído com sucesso')
 
-    return redirect('/flashcard/novo_flashcard')
+    return redirect('/flashcard/novo_flashcard/')
 
 
 def iniciar_desafio(request):
