@@ -145,14 +145,6 @@ python manage.py test
 
 ---
 
-## 🗺️ Próximos passos
-
-- [ ] Repetição espaçada: agendar a revisão das cartas que o aluno errou
-- [ ] PostgreSQL em produção e deploy público
-- [ ] Prints neste README
-
----
-
 ## 👨‍💻 Autor
 
 **Roberto Kantovitz Lara**, desenvolvedor Java Full Stack
